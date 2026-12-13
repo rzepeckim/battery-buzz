@@ -14,12 +14,71 @@ numbered: true
   </p>
 </div>
 
-<div class="gallery" role="region" aria-label="Screenshots" tabindex="0">
-  <figure><img src="assets/screenshots/01-banner.png" alt="Low battery banner" loading="lazy"></figure>
-  <figure><img src="assets/screenshots/02-actions.png" alt="The four Battery Buzz actions in Logi Options+" loading="lazy"></figure>
-  <figure><img src="assets/screenshots/04-overview.png" alt="Battery overview banner" loading="lazy"></figure>
-  <figure><img src="assets/screenshots/05-settings.png" alt="Alert settings in the Action Editor" loading="lazy"></figure>
+<div class="carousel" role="region" aria-roledescription="carousel" aria-label="Screenshots" data-interval="5000">
+  <div class="slides">
+    <figure class="slide is-active" aria-label="1 of 4"><img src="assets/screenshots/01-banner.png" alt="Low battery banner"></figure>
+    <figure class="slide" aria-label="2 of 4"><img src="assets/screenshots/02-actions.png" alt="The four Battery Buzz actions in Logi Options+" loading="lazy"></figure>
+    <figure class="slide" aria-label="3 of 4"><img src="assets/screenshots/04-overview.png" alt="Battery overview banner" loading="lazy"></figure>
+    <figure class="slide" aria-label="4 of 4"><img src="assets/screenshots/05-settings.png" alt="Alert settings in the Action Editor" loading="lazy"></figure>
+  </div>
+  <button class="nav prev" type="button" aria-label="Previous screenshot">&#8249;</button>
+  <button class="nav next" type="button" aria-label="Next screenshot">&#8250;</button>
+  <div class="bars">
+    <button type="button" class="bar is-active" aria-label="Show screenshot 1"><span></span></button>
+    <button type="button" class="bar" aria-label="Show screenshot 2"><span></span></button>
+    <button type="button" class="bar" aria-label="Show screenshot 3"><span></span></button>
+    <button type="button" class="bar" aria-label="Show screenshot 4"><span></span></button>
+  </div>
 </div>
+<script>
+(function () {
+  var root = document.querySelector('.carousel');
+  if (!root) return;
+  var slides = root.querySelectorAll('.slide'), bars = root.querySelectorAll('.bar');
+  var interval = +root.dataset.interval || 5000, current = 0, timer = null, paused = false;
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  root.style.setProperty('--interval', interval + 'ms');
+  function show(n) {
+    current = (n + slides.length) % slides.length;
+    slides.forEach(function (s, i) { s.classList.toggle('is-active', i === current); });
+    bars.forEach(function (b, i) {
+      b.classList.toggle('is-done', i < current);
+      b.classList.remove('is-active');
+    });
+    void root.offsetWidth; // restart the fill animation
+    bars[current].classList.add('is-active');
+    schedule();
+  }
+  function schedule() {
+    clearTimeout(timer);
+    if (still || paused) return;
+    timer = setTimeout(function () { show(current + 1); }, interval);
+  }
+  function pause(p) {
+    paused = p;
+    root.classList.toggle('is-paused', p);
+    if (p) { clearTimeout(timer); } else { show(current); }
+  }
+  root.querySelector('.prev').addEventListener('click', function () { show(current - 1); });
+  root.querySelector('.next').addEventListener('click', function () { show(current + 1); });
+  bars.forEach(function (b, i) { b.addEventListener('click', function () { show(i); }); });
+  root.addEventListener('mouseenter', function () { pause(true); });
+  root.addEventListener('mouseleave', function () { pause(false); });
+  var x0 = null;
+  root.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  root.addEventListener('touchend', function (e) {
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) show(current + (dx < 0 ? 1 : -1));
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') show(current - 1);
+    if (e.key === 'ArrowRight') show(current + 1);
+  });
+  if (still) { bars.forEach(function (b) { b.classList.add('static'); }); }
+  show(0);
+})();
+</script>
 
 <div class="abstract">
   <span class="label">Abstract</span>

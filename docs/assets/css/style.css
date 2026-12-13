@@ -119,7 +119,23 @@ blockquote { margin: 1rem 0 1rem 1.5rem; padding: 0; }
   .masthead nav, .titleblock .links { display: none; }
 }
 
-/* Screenshot strip: scrolls sideways, one image per snap point. */
-.gallery { display: flex; gap: 0.8rem; overflow-x: auto; scroll-snap-type: x mandatory; margin: 1.4rem 0; padding-bottom: 0.4rem; }
-.gallery figure { flex: 0 0 100%; margin: 0; scroll-snap-align: center; }
-.gallery img { display: block; width: 100%; height: auto; border: 1px solid #ddd; }
+/* Screenshot carousel: cross-fade, story-style progress bars that fill while a slide is shown. */
+.carousel { position: relative; margin: 1.6rem 0; }
+.carousel .slides { position: relative; aspect-ratio: 16 / 9; border: 1px solid #ddd; background: #f6f7fb; overflow: hidden; }
+.carousel .slide { position: absolute; inset: 0; margin: 0; opacity: 0; transform: scale(1.015); transition: opacity 0.6s ease, transform 0.8s ease; pointer-events: none; }
+.carousel .slide.is-active { opacity: 1; transform: none; pointer-events: auto; }
+.carousel img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.carousel .nav { position: absolute; top: calc(50% - 1.8rem); width: 2.4rem; height: 2.4rem; border: 0; border-radius: 50%; background: rgba(255,255,255,0.85); color: #000; font: 1.6rem/1 var(--serif); cursor: pointer; box-shadow: 0 1px 6px rgba(0,0,0,0.25); opacity: 0; transition: opacity 0.2s; }
+.carousel:hover .nav, .carousel:focus-within .nav { opacity: 1; }
+.carousel .prev { left: 0.6rem; }
+.carousel .next { right: 0.6rem; }
+.carousel .bars { display: flex; gap: 0.4rem; margin-top: 0.7rem; }
+.carousel .bar { flex: 1; height: 1.1rem; padding: 0.5rem 0; border: 0; background: none; cursor: pointer; }
+.carousel .bar span { display: block; height: 3px; background: #d3d6df; position: relative; overflow: hidden; }
+.carousel .bar span::after { content: ""; position: absolute; inset: 0; background: #dc2626; transform: scaleX(0); transform-origin: left; }
+.carousel .bar.is-done span::after, .carousel .bar.static.is-active span::after { transform: scaleX(1); }
+.carousel .bar.is-active:not(.static) span::after { animation: fill var(--interval, 5s) linear forwards; }
+.carousel.is-paused .bar.is-active span::after { animation-play-state: paused; }
+@keyframes fill { to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .carousel .slide { transition: none; } }
+@media (hover: none) { .carousel .nav { display: none; } }
