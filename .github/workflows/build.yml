@@ -33,7 +33,7 @@ jobs:
           logiplugintool pack ./bin/Release/ ./BatteryBuzz.lplug4
           logiplugintool verify ./BatteryBuzz.lplug4
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: BatteryBuzz.lplug4
           path: BatteryBuzz.lplug4
