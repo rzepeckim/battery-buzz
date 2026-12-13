@@ -1,0 +1,24 @@
+# FAQ
+
+## Why is my Logitech Bolt receiver device not listed?
+Devices connected through a Bolt or Unifying receiver are not exposed as Bluetooth devices to macOS,
+so Battery Buzz cannot see them. Only devices connected over Bluetooth are read.
+
+## Why does a battery value look stale?
+`ioreg` reports the last value the device sent to macOS. Some devices update it rarely, so a
+reading can lag behind the real level. Battery Buzz polls every 2 minutes and needs two
+consecutive low readings before it alerts.
+
+## A device shows no battery at all.
+Some Bluetooth devices do not report a battery level. They are skipped.
+
+## The vibration stops working at 10%.
+The MX Master 4 battery saver turns haptics off at about 10%. Set the threshold above that
+(for example 20%) so the alert arrives while haptics still work.
+
+## The banner is signed "Script Editor".
+Banners are shown with the macOS `osascript` tool, so macOS attributes them to Script Editor.
+If you see none, enable them in System Settings, Notifications, Script Editor.
+
+## How do I mute alerts?
+Assign the "Battery Alerts On/Off" action to a button. Changing the threshold re-arms all devices.
