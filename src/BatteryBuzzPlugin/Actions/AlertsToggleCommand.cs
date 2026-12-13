@@ -24,6 +24,10 @@ namespace Loupedeck.BatteryBuzzPlugin
             return true;
         }
 
+        // Label on the slot: the current state, not the action name.
+        protected override String GetCommandDisplayName(String actionParameter, Int32 deviceState, PluginImageSize imageSize) =>
+            "Alerts" + Environment.NewLine + (deviceState == OnState ? "ON" : "OFF");
+
         protected override void RunCommand(String actionParameter)
         {
             var plugin = (BatteryBuzzPlugin)this.Plugin;
