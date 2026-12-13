@@ -42,6 +42,21 @@ Bluetooth devices and of your MacBook every few minutes. When one drops below yo
 
 If banners do not appear, enable notifications for Script Editor in System Settings.
 
+## Changing settings
+
+Battery Buzz has no settings window and no menu bar icon. All settings live in an action that you
+place on the Actions Ring in Logi Options+:
+
+1. Open Logi Options+ and the customization view of the **Actions Ring**.
+2. Go to All Actions, Installed Plugins, **Battery Buzz** and drag **Battery Alert Settings** onto a free slot.
+3. Select that slot. The editor on the right shows **Threshold** (5-50%, default 20%),
+   **Vibration** (15 patterns), **Show banner** and **Test vibration**. Changes are saved at once.
+4. Optional: drag **Battery Alerts On/Off** to mute alerts (the slot shows the current state) and
+   **Check Batteries Now** for an instant overview.
+
+Pressing the settings slot shows the active values in a banner. If the plugin is not listed,
+choose Restart Logi Plugin Service in the Options+ settings. Full guide: [docs/settings.md](docs/settings.md).
+
 ## Actions
 
 | Action | What it does |

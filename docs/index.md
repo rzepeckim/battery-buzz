@@ -85,6 +85,13 @@ Battery Buzz adds three actions to the Actions Ring in Logi Options+. Step by st
 </div>
 <p class="caption table">Actions provided by the plugin.</p>
 
+## Changing settings
+
+The plugin has no window of its own. Its settings are an action on the Actions Ring in Logi
+Options+: drag **Battery Alert Settings** onto a free slot and select it. The editor shows the
+threshold, the vibration pattern, the banner switch and a test button, and saves every change at
+once. The [setup guide](settings) lists each step.
+
 ## Installation
 
 1. Download `BatteryBuzz.lplug4` from the [latest release](https://github.com/rzepeckim/battery-buzz/releases/latest).
