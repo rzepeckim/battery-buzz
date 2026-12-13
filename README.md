@@ -18,9 +18,18 @@ Bluetooth devices and of your MacBook every few minutes. When one drops below yo
 
 > Battery Buzz is an independent project. It is not affiliated with or endorsed by Logitech.
 
-![Low battery banner](docs/assets/screenshots/01-banner.png)
-![Battery overview banner](docs/assets/screenshots/04-overview.png)
-![Alert settings](docs/assets/screenshots/05-settings.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/screenshots/01-banner-dark.png">
+  <img src="docs/assets/screenshots/01-banner.png" alt="Low battery banner">
+</picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/screenshots/04-overview-dark.png">
+  <img src="docs/assets/screenshots/04-overview.png" alt="Battery overview banner">
+</picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/screenshots/05-settings-dark.png">
+  <img src="docs/assets/screenshots/05-settings.png" alt="Alert settings">
+</picture>
 
 ## Features
 
