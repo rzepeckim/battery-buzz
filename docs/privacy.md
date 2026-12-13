@@ -1,3 +1,7 @@
+---
+title: Privacy policy
+---
+
 # Privacy policy
 
 Battery Buzz does not collect, store or transmit personal data.

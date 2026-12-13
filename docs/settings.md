@@ -1,3 +1,7 @@
+---
+title: Changing settings in Logi Options+
+---
+
 # Changing settings in Logi Options+
 
 Battery Buzz has no window of its own. Its settings live in an action you place on the

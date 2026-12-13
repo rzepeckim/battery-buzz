@@ -1,3 +1,7 @@
+---
+title: FAQ
+---
+
 # FAQ
 
 ## Why is my Logitech Bolt receiver device not listed?

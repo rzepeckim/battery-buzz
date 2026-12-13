@@ -1,3 +1,7 @@
+---
+title: End user license
+---
+
 # End user license agreement
 
 Battery Buzz is released under the MIT License (see `LICENSE` in the repository).
