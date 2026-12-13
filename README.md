@@ -1,5 +1,10 @@
 # Battery Buzz
 
+[![build](https://github.com/rzepeckim/battery-buzz/actions/workflows/build.yml/badge.svg)](https://github.com/rzepeckim/battery-buzz/actions/workflows/build.yml)
+[![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+![platform: macOS 15+](https://img.shields.io/badge/platform-macOS%2015%2B-lightgrey)
+![.NET 10](https://img.shields.io/badge/.NET-10-512bd4)
+
 A free, open source plugin for Logi Options+ on macOS. It checks the battery of your
 Bluetooth devices every few minutes. When one drops below your threshold (default 20%),
 your MX Master 4 buzzes and a macOS banner tells you which device needs charging.
@@ -39,8 +44,11 @@ logiplugintool pack ./bin/Release/ ./BatteryBuzz.lplug4
 logiplugintool verify ./BatteryBuzz.lplug4
 ```
 
-See [docs/faq.md](docs/faq.md) for known limitations and
-[the contributing guide](.claude/skills/contributing/SKILL.md) for the PR and release workflow.
+The parsing, alert logic and notifier live in `src/BatteryBuzz.Core` and are covered by unit
+tests with fixtures, so they run without Options+. CI runs them on every push and PR.
+
+See [docs/faq.md](docs/faq.md) for known limitations, [CONTRIBUTING.md](CONTRIBUTING.md) to
+contribute, and [SECURITY.md](SECURITY.md) to report a vulnerability.
 
 ## License
 
