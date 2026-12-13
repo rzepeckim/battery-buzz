@@ -8,7 +8,7 @@ description: Buzzes your MX Master 4 and shows a banner when a Bluetooth device 
 # Name of the plugin library file.
 pluginFileName: BatteryBuzzPlugin.dll
 
-version: 1.1.1
+version: 1.2.0
 author: Michał Rzepecki
 copyright: Copyright © 2026 Michał Rzepecki. MIT License.
 

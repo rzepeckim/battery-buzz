@@ -18,6 +18,10 @@ Bluetooth devices and of your MacBook every few minutes. When one drops below yo
 
 > Battery Buzz is an independent project. It is not affiliated with or endorsed by Logitech.
 
+![Low battery banner](docs/assets/screenshots/01-banner.png)
+![Battery overview banner](docs/assets/screenshots/04-overview.png)
+![Alert settings](docs/assets/screenshots/05-settings.png)
+
 ## Features
 
 - Reads the same battery levels macOS shows in the Bluetooth menu, including Logitech devices such as

@@ -39,3 +39,10 @@ Assign the "Battery Alerts On/Off" action to a button. Changing the threshold re
 macOS 15 or later, Logi Options+ with the Logi Plugin Service, and a Bluetooth device to watch.
 A Logitech device with haptics (MX Master 4) is needed only for the vibration; the banner works
 without it. Windows is not supported.
+
+## I renamed a device and got an alert again.
+Alert state is kept per device name. After a rename the device is treated as a new one.
+
+## Alerts stopped after a macOS update.
+Battery Buzz reads `pmset -g accps` for the MX Master 4 and AirPods. If a macOS release changes that
+output, those devices disappear from the list until the plugin is updated. Please open an issue.
