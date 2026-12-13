@@ -6,10 +6,10 @@ namespace Loupedeck.BatteryBuzzPlugin
     // This plugin is not tied to any application, so it reports no process or bundle.
     public class BatteryBuzzApplication : ClientApplication
     {
-        protected override String GetProcessName() => "";
-
-        protected override String GetBundleName() => "";
-
         public override ClientApplicationStatus GetApplicationStatus() => ClientApplicationStatus.Unknown;
+
+        protected override String GetProcessName() => String.Empty;
+
+        protected override String GetBundleName() => String.Empty;
     }
 }
