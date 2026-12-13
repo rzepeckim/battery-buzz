@@ -4,6 +4,15 @@ All notable changes to this project are documented here. Format follows Keep a C
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-13
+
+### Added
+- MacBook battery as a source ("This Mac"), read from the `AppleSmartBattery` registry entry
+  through `ioreg` and parsed as a property list. No alert while the Mac is on external power.
+
+### Changed
+- Documentation site restyled as a plain article on a white page.
+
 ## [1.0.0] - 2026-12-13
 
 ### Added

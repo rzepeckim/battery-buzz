@@ -24,5 +24,9 @@ The MX Master 4 battery saver turns haptics off at about 10%. Set the threshold 
 Banners are shown with the macOS `osascript` tool, so macOS attributes them to Script Editor.
 If you see none, enable them in System Settings, Notifications, Script Editor.
 
+## Does the mouse vibrate when my MacBook battery is low?
+Yes. The built-in battery is listed as "This Mac" and follows the same threshold as every other
+device. While the Mac is plugged in it never alerts.
+
 ## How do I mute alerts?
 Assign the "Battery Alerts On/Off" action to a button. Changing the threshold re-arms all devices.

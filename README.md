@@ -11,8 +11,8 @@
 ![.NET 10](https://img.shields.io/badge/.NET-10-512bd4)
 
 A free, open source plugin for Logi Options+ on macOS. It checks the battery of your
-Bluetooth devices every few minutes. When one drops below your threshold (default 20%),
-your MX Master 4 buzzes and a macOS banner tells you which device needs charging.
+Bluetooth devices and of your MacBook every few minutes. When one drops below your threshold
+(default 20%), your MX Master 4 buzzes and a macOS banner tells you which device needs charging.
 
 > Battery Buzz is an independent project. It is not affiliated with or endorsed by Logitech.
 
@@ -20,6 +20,8 @@ your MX Master 4 buzzes and a macOS banner tells you which device needs charging
 
 - Reads batteries of mice, keyboards and trackpads (`ioreg`) and of headphones and other
   Bluetooth audio devices (`system_profiler`).
+- Reads the built-in battery of a MacBook (shown as "This Mac"). It alerts only while the Mac is
+  on battery power. A plugged-in Mac is listed but never alerts, and desktop Macs are skipped.
 - One global threshold, 5-50% in steps of 5.
 - 15 haptic patterns to choose from, with a test button.
 - Optional macOS banner naming the device and its level.

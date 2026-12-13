@@ -5,35 +5,36 @@ numbered: true
 
 <div class="titleblock">
   <h1>Battery Buzz</h1>
-  <p class="subtitle">Haptic low-battery alerts for Logi Options+ on macOS</p>
-  <p class="meta"><span>Version 1.0.0</span><span>MIT License</span><span>macOS 15 or newer</span></p>
-  <p class="actions">
-    <a class="btn primary" href="https://github.com/rzepeckim/battery-buzz/releases/latest">Download</a>
-    <a class="btn" href="settings">Setup guide</a>
-    <a class="btn" href="https://github.com/rzepeckim/battery-buzz">Source</a>
+  <p class="subtitle">A Logi Options+ plugin for low-battery alerts on macOS</p>
+  <p class="meta"><span>Version 1.1.0</span><span>MIT License</span><span>macOS 15 or newer</span></p>
+  <p class="links">
+    <a href="https://github.com/rzepeckim/battery-buzz/releases/latest">Download</a>
+    <a href="settings">Setup guide</a>
+    <a href="https://github.com/rzepeckim/battery-buzz">Source</a>
   </p>
 </div>
 
 <div class="abstract">
   <span class="label">Abstract</span>
-  <p>Battery Buzz is a free, open source plugin for Logi Options+. It reads the battery level of
-  your Bluetooth devices every few minutes. When a device stays below a threshold you choose, the
-  MX Master 4 delivers a haptic pulse and a macOS banner names the device that needs charging.
-  Everything runs locally: the plugin has no network access and sends no telemetry.</p>
+  <p>Battery Buzz reads the battery level of Bluetooth devices and of the built-in battery of a
+  MacBook. When a level stays below a threshold you set, the MX Master 4 vibrates and a macOS
+  banner names the device. It runs locally, opens no network connection and sends no telemetry.</p>
 </div>
 
 ## Overview
 
-Mice, keyboards, trackpads and headphones run out of power without warning. Battery Buzz turns
-that silent event into a physical one: a short vibration in your hand, followed by a banner with
-the device name and its current level. You choose the threshold (5 to 50 percent, default 20)
-and one of 15 haptic patterns, and can mute alerts with a single button.
+A low battery is easy to miss. The plugin sends a short vibration to the MX Master 4 and shows a
+banner with the device name and its level. The threshold is 5 to 50 percent (default 20), the
+vibration is one of 15 patterns, and alerts can be muted with one button.
 
 ## Method
 
-Levels are collected from two system tools. `ioreg` reports mice, keyboards and trackpads and is
-polled every 2 minutes. `system_profiler` reports headphones and other Bluetooth audio devices
-and is polled every 10 minutes because it takes several seconds to run.
+Levels come from three system queries. `ioreg` reports mice, keyboards and trackpads and is
+polled every 2 minutes. A second `ioreg` query reads the built-in battery of a MacBook (shown as
+"This Mac") on the same schedule. `system_profiler` reports headphones and other Bluetooth audio
+devices and is polled every 10 minutes because it takes several seconds to run. All output is
+parsed as property lists or JSON, never as text. A Mac on external power is listed but does not
+alert, because its level recovers by itself.
 
 An alert is raised by a small state machine per device (Figure 1). A device is alerted only after
 two consecutive readings below the threshold, because `ioreg` can briefly report a wrong value.
@@ -96,7 +97,7 @@ Battery Buzz adds three actions to the Actions Ring in Logi Options+. Step by st
 - Only devices connected over Bluetooth are visible. Devices on a Logitech Bolt or Unifying
   receiver are not exposed to macOS as Bluetooth devices.
 - Reported levels are the last value the device sent to the Mac. Some devices update it rarely.
-- The battery of the Mac itself is not monitored.
+- The built-in battery is read on MacBooks only. Desktop Macs have none and are skipped.
 - The MX Master 4 battery saver turns haptics off at about 10 percent, so keep the threshold above that.
 - Banners are shown through `osascript`, so macOS attributes them to Script Editor. Enable its
   notifications in System Settings if none appear.
@@ -107,5 +108,5 @@ More in the [FAQ](faq).
 
 The source code is on [GitHub](https://github.com/rzepeckim/battery-buzz) under the MIT License.
 The parsing, alert logic and notification text live in a library without any Logitech dependency
-and are covered by 71 unit tests that run on every push. The plugin never opens a network
+and are covered by 88 unit tests that run on every push. The plugin never opens a network
 connection, see the [privacy policy](privacy).
