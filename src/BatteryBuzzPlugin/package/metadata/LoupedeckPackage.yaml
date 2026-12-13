@@ -1,0 +1,30 @@
+# Package type. Must be plugin4 for plugins.
+type: plugin4
+
+name: BatteryBuzz
+displayName: Battery Buzz
+description: Buzzes your MX Master 4 and shows a banner when a Bluetooth device battery runs low.
+
+# Name of the plugin library file.
+pluginFileName: BatteryBuzzPlugin.dll
+
+version: 1.0
+author: Michał Rzepecki
+copyright: Copyright © 2026 Michał Rzepecki. MIT License.
+
+# Location of plugin files on macOS (relative to the plugin base directory).
+pluginFolderMac: bin
+
+supportedDevices:
+    - LoupedeckCtFamily
+
+pluginCapabilities:
+    - HasHapticMapping
+
+# Minimum Logi Plugin Service version supported by the plugin.
+minimumLoupedeckVersion: 6.4
+
+license: MIT
+licenseUrl: https://opensource.org/licenses/MIT
+supportPageUrl: https://github.com/rzepeckim/battery-buzz/issues
+homePageUrl: https://github.com/rzepeckim/battery-buzz

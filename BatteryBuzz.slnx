@@ -1,6 +1,7 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/BatteryBuzz.Core/BatteryBuzz.Core.csproj" />
+    <Project Path="src/BatteryBuzzPlugin/BatteryBuzzPlugin.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/BatteryBuzz.Core.Tests/BatteryBuzz.Core.Tests.csproj" />

@@ -1,0 +1,33 @@
+haptics:
+  alert_sharp_state_change:
+    DEFAULT: sharp_state_change
+  alert_damp_state_change:
+    DEFAULT: damp_state_change
+  alert_sharp_collision:
+    DEFAULT: sharp_collision
+  alert_damp_collision:
+    DEFAULT: damp_collision
+  alert_subtle_collision:
+    DEFAULT: subtle_collision
+  alert_happy_alert:
+    DEFAULT: happy_alert
+  alert_angry_alert:
+    DEFAULT: angry_alert
+  alert_completed:
+    DEFAULT: completed
+  alert_square:
+    DEFAULT: square
+  alert_wave:
+    DEFAULT: wave
+  alert_firework:
+    DEFAULT: firework
+  alert_mad:
+    DEFAULT: mad
+  alert_knock:
+    DEFAULT: knock
+  alert_jingle:
+    DEFAULT: jingle
+  alert_ringing:
+    DEFAULT: ringing
+  setting_saved:
+    DEFAULT: completed
