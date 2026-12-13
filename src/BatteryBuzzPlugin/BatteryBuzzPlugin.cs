@@ -41,8 +41,7 @@ namespace Loupedeck.BatteryBuzzPlugin
         public BatteryBuzzPlugin() => PluginLog.Init(this.Log);
 
         public override void Load()
-        {
-            var runner = new ProcessRunner();
+        {            var runner = new ProcessRunner();
             IBatteryReader fast = new IoregReader(runner);
             IBatteryReader slow = new SystemProfilerReader(runner);
 #if DEBUG
@@ -155,9 +154,11 @@ namespace Loupedeck.BatteryBuzzPlugin
         private async Task HandleScheduledCheckAsync(IReadOnlyList<BatteryDevice> devices, Settings settings)
         {
             var fresh = this._engine.Evaluate(devices, settings.Threshold, settings.AlertsEnabled);
+            PluginLog.Verbose($"Check: {devices.Count} device(s), threshold {settings.Threshold}%, alerts {(settings.AlertsEnabled ? "on" : "off")}, {fresh.Count} new alert(s)");
 
             if (fresh.Count > 0)
             {
+                PluginLog.Info($"Low battery alert for {fresh.Count} device(s), vibration {settings.Waveform}");
                 this.Vibrate(settings.Waveform);
 
                 if (settings.BannerEnabled)
