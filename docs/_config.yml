@@ -1,0 +1,4 @@
+title: Battery Buzz
+theme: jekyll-theme-minimal
+exclude:
+  - logi-sdk

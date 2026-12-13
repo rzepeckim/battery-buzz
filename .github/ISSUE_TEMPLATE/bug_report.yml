@@ -29,6 +29,14 @@ body:
     validations:
       required: true
   - type: textarea
+    id: logs
+    attributes:
+      label: Plugin log (optional)
+      description: >-
+        Last lines of ~/Library/Application Support/Logi/LogiPluginService/Logs/plugin_logs/BatteryBuzz.log.
+        Remove anything you consider private.
+      render: text
+  - type: textarea
     id: output
     attributes:
       label: Output of `ioreg -r -a -k BatteryPercent` (optional)

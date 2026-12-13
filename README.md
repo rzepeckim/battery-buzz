@@ -26,6 +26,15 @@ your MX Master 4 buzzes and a macOS banner tells you which device needs charging
 - macOS 15 or newer
 - Logi Options+ with a haptic-capable device (MX Master 4)
 
+## Install
+
+1. Download `BatteryBuzz.lplug4` from the [latest release](https://github.com/rzepeckim/battery-buzz/releases/latest).
+2. Double-click the file. Logi Options+ installs the plugin.
+3. Open the Actions Ring in Options+, go to All Actions, Installed Plugins, Battery Buzz,
+   and drag the actions you want onto the ring. See [docs/settings.md](docs/settings.md).
+
+If banners do not appear, enable notifications for Script Editor in System Settings.
+
 ## Actions
 
 | Action | What it does |
@@ -49,7 +58,8 @@ logiplugintool verify ./BatteryBuzz.lplug4
 The parsing, alert logic and notifier live in `src/BatteryBuzz.Core` and are covered by unit
 tests with fixtures, so they run without Options+. CI runs them on every push and PR.
 
-See [docs/faq.md](docs/faq.md) for known limitations, [CONTRIBUTING.md](CONTRIBUTING.md) to
+See the [FAQ](docs/faq.md) for known limitations and the [privacy policy](docs/privacy.md)
+for what the plugin does with data (nothing leaves your Mac). To contribute, read [CONTRIBUTING.md](CONTRIBUTING.md) to
 contribute, and [SECURITY.md](SECURITY.md) to report a vulnerability.
 
 ## License
