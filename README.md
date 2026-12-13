@@ -39,8 +39,8 @@ logiplugintool pack ./bin/Release/ ./BatteryBuzz.lplug4
 logiplugintool verify ./BatteryBuzz.lplug4
 ```
 
-See [docs/faq.md](docs/faq.md) for known limitations, [CONTRIBUTING via the
-project skill](.claude/skills/contributing/SKILL.md) for the PR and release workflow.
+See [docs/faq.md](docs/faq.md) for known limitations and
+[the contributing guide](.claude/skills/contributing/SKILL.md) for the PR and release workflow.
 
 ## License
 
