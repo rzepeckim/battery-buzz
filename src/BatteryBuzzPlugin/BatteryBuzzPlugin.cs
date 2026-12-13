@@ -17,7 +17,12 @@ namespace Loupedeck.BatteryBuzzPlugin
         private const String AlertStateKey = "alertState";
 
         // ioreg is cheap and polled often; system_profiler takes seconds and is polled less.
+#if DEBUG
+        // Debug builds poll fast so the simulator gives feedback within seconds.
+        private static readonly TimeSpan PollInterval = TimeSpan.FromSeconds(5);
+#else
         private static readonly TimeSpan PollInterval = TimeSpan.FromMinutes(2);
+#endif
         private static readonly TimeSpan ProfilerInterval = TimeSpan.FromMinutes(10);
 
         private readonly SemaphoreSlim _checkGate = new SemaphoreSlim(1, 1);
@@ -38,7 +43,13 @@ namespace Loupedeck.BatteryBuzzPlugin
         public override void Load()
         {
             var runner = new ProcessRunner();
-            this._monitor = new BatteryMonitor(new IoregReader(runner), new SystemProfilerReader(runner));
+            IBatteryReader fast = new IoregReader(runner);
+            IBatteryReader slow = new SystemProfilerReader(runner);
+#if DEBUG
+            fast = new SimulatorSwitchReader(fast, replacesFastSource: true);
+            slow = new SimulatorSwitchReader(slow, replacesFastSource: false);
+#endif
+            this._monitor = new BatteryMonitor(fast, slow);
             this._notifier = new Notifier(runner);
             this._engine = new AlertEngine(new PluginStateStore(this));
 
