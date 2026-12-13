@@ -34,3 +34,8 @@ device. While the Mac is plugged in it never alerts.
 
 ## How do I mute alerts?
 Assign the "Battery Alerts On/Off" action to a button. Changing the threshold re-arms all devices.
+
+## What do I need to run it?
+macOS 15 or later, Logi Options+ with the Logi Plugin Service, and a Bluetooth device to watch.
+A Logitech device with haptics (MX Master 4) is needed only for the vibration; the banner works
+without it. Windows is not supported.

@@ -7,3 +7,7 @@ defaults:
       path: ""
     values:
       layout: default
+url: https://rzepeckim.github.io
+baseurl: /battery-buzz
+plugins:
+  - jekyll-sitemap

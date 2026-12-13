@@ -8,6 +8,8 @@
 [![build](https://github.com/rzepeckim/battery-buzz/actions/workflows/build.yml/badge.svg)](https://github.com/rzepeckim/battery-buzz/actions/workflows/build.yml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![platform: macOS 15+](https://img.shields.io/badge/platform-macOS%2015%2B-lightgrey)
+[![release](https://img.shields.io/github/v/release/rzepeckim/battery-buzz)](https://github.com/rzepeckim/battery-buzz/releases/latest)
+[![downloads](https://img.shields.io/github/downloads/rzepeckim/battery-buzz/total)](https://github.com/rzepeckim/battery-buzz/releases)
 ![.NET 10](https://img.shields.io/badge/.NET-10-512bd4)
 
 A free, open source plugin for Logi Options+ on macOS. It checks the battery of your
