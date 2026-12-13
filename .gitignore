@@ -8,3 +8,6 @@ obj/
 
 # Logitech SDK documentation is not ours to redistribute
 docs/logi-sdk/
+
+# Brand assets stay local
+brand/
