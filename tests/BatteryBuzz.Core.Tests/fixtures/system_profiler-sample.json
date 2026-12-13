@@ -1,0 +1,54 @@
+{
+  "SPBluetoothDataType": [
+    {
+      "controller_properties": {
+        "controller_address": "00:00:00:00:00:00",
+        "controller_state": "attrib_on"
+      },
+      "device_connected": [
+        {
+          "Test AirPods Pro": {
+            "device_address": "14:14:7D:00:00:01",
+            "device_batteryLevelCase": "90%",
+            "device_batteryLevelLeft": "100%",
+            "device_batteryLevelRight": "12%",
+            "device_minorType": "Headphones"
+          }
+        },
+        {
+          "Test Magic Mouse": {
+            "device_address": "AA:BB:CC:DD:EE:02",
+            "device_batteryLevelMain": "64%",
+            "device_minorType": "Mouse"
+          }
+        },
+        {
+          "Test Speaker": {
+            "device_address": "28:FA:19:00:00:03",
+            "device_minorType": "Speaker"
+          }
+        },
+        {
+          "Case Only Buds": {
+            "device_address": "28:FA:19:00:00:04",
+            "device_batteryLevelCase": "30%"
+          }
+        },
+        {
+          "Left Bud Only": {
+            "device_address": "28:FA:19:00:00:05",
+            "device_batteryLevelLeft": "45%"
+          }
+        }
+      ],
+      "device_not_connected": [
+        {
+          "Test Phone": {
+            "device_address": "B4:FA:48:00:00:06",
+            "device_batteryLevelMain": "5%"
+          }
+        }
+      ]
+    }
+  ]
+}
