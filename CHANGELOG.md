@@ -4,6 +4,14 @@ All notable changes to this project are documented here. Format follows Keep a C
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-13
+
+### Fixed
+- Bluetooth devices that expose no battery in `ioreg` or `system_profiler`, such as the MX Master 4
+  and AirPods, were not read. They now come from `pmset -g accps`, the source of the percentage in
+  the macOS Bluetooth menu. Duplicate entries for one device are merged.
+- The verbose log lists each device and level.
+
 ## [1.1.0] - 2026-12-13
 
 ### Added

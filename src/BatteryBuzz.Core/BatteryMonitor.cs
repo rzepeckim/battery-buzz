@@ -51,9 +51,16 @@ public sealed class BatteryMonitor(IBatteryReader ioreg, IBatteryReader profiler
     {
         var merged = new Dictionary<string, BatteryDevice>(StringComparer.Ordinal);
 
+        // The same device can arrive under a different key from each source (address versus
+        // name), so a profiler entry is dropped when a fast source already lists that name.
+        var fastNames = fromIoreg.Select(d => DeviceNames.Normalize(d.Name)).ToHashSet(StringComparer.Ordinal);
+
         foreach (var device in fromProfiler)
         {
-            merged[device.Key] = device;
+            if (!fastNames.Contains(DeviceNames.Normalize(device.Name)))
+            {
+                merged[device.Key] = device;
+            }
         }
 
         foreach (var device in fromIoreg)

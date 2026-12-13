@@ -29,8 +29,11 @@ vibration is one of 15 patterns, and alerts can be muted with one button.
 
 ## Method
 
-Levels come from three system queries. `ioreg` reports mice, keyboards and trackpads and is
-polled every 2 minutes. A second `ioreg` query reads the built-in battery of a MacBook (shown as
+Levels come from four system queries. `pmset -g accps` lists the accessories whose level macOS
+shows in the Bluetooth menu, among them Logitech mice such as the MX Master 4 and AirPods; it is
+the only one of the four that prints text instead of a property list, so each line is matched
+against a fixed pattern. `ioreg` reports mice, keyboards and trackpads and is
+polled every 2 minutes. Another `ioreg` query reads the built-in battery of a MacBook (shown as
 "This Mac") on the same schedule. `system_profiler` reports headphones and other Bluetooth audio
 devices and is polled every 10 minutes because it takes several seconds to run. All output is
 parsed as property lists or JSON, never as text. A Mac on external power is listed but does not

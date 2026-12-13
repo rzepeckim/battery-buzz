@@ -89,6 +89,7 @@ public sealed class CombinedReader(params IBatteryReader[] readers) : IBatteryRe
     public async Task<IReadOnlyList<BatteryDevice>?> ReadAsync(CancellationToken cancellationToken = default)
     {
         var all = new List<BatteryDevice>();
+        var names = new HashSet<string>(StringComparer.Ordinal);
         foreach (var reader in readers)
         {
             var result = await reader.ReadAsync(cancellationToken).ConfigureAwait(false);
@@ -97,7 +98,8 @@ public sealed class CombinedReader(params IBatteryReader[] readers) : IBatteryRe
                 return null;
             }
 
-            all.AddRange(result);
+            // A later reader may list a device an earlier one already reported.
+            all.AddRange(result.Where(d => names.Add(DeviceNames.Normalize(d.Name))));
         }
 
         return all;

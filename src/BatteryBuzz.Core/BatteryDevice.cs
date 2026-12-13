@@ -6,3 +6,11 @@ namespace BatteryBuzz.Core;
 /// <param name="Percent">Battery level, 0-100.</param>
 /// <param name="Charging">The device is on external power. Such a device is listed but never alerts.</param>
 public sealed record BatteryDevice(string Key, string Name, int Percent, bool Charging = false);
+
+public static class DeviceNames
+{
+    /// <summary>Name reduced to letters and digits, so the same device written with different
+    /// apostrophes or encodings compares equal.</summary>
+    public static string Normalize(string name) =>
+        new(name.Where(char.IsLetterOrDigit).Select(char.ToLowerInvariant).ToArray());
+}

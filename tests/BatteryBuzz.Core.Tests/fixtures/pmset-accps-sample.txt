@@ -1,0 +1,6 @@
+Now drawing from 'Battery Power'
+ -InternalBattery-0 (id=24379491)	69%; discharging; 8:25 remaining present: true
+ -Miczi�s AirPods Pro Case (id=47453159)	90%; discharging present: true
+ -Miczi�s AirPods Pro (id=47453160)	100%; charging; 0:00 remaining present: true
+ -MX Master 4 (id=38409194)	70%; 
+ -Sample Keyboard (id=1)	12%; discharging; (no estimate) present: true

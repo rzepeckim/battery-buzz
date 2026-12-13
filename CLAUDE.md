@@ -11,7 +11,9 @@ pulse on MX Master 4 plus a macOS banner.
 - Haptics only through SDK events. No HID++, no undocumented APIs.
 - Shell out only with a full path, `ArgumentList` and `UseShellExecute = false`. Never build
   scripts by string concatenation (device names are attacker-controlled).
-- Parse command output structurally (plist, JSON), never with grep-style text matching.
+- Parse command output structurally (plist, JSON), never with grep-style text matching. The one
+  exception is `pmset -g accps` (accessory batteries have no plist output): a single anchored
+  pattern on the fixed line tail, covered by tests.
 - Keep `src/BatteryBuzz.Core` free of any SDK reference so it stays testable without Options+.
 - Event names live only in `HapticEvents.cs` and must match `eventMapping.yaml` exactly.
 - UI strings and docs are English.

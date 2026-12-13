@@ -18,8 +18,9 @@ Bluetooth devices and of your MacBook every few minutes. When one drops below yo
 
 ## Features
 
-- Reads batteries of mice, keyboards and trackpads (`ioreg`) and of headphones and other
-  Bluetooth audio devices (`system_profiler`).
+- Reads the same battery levels macOS shows in the Bluetooth menu, including Logitech devices such as
+  the MX Master 4 and AirPods (`pmset -g accps`), plus Apple mice, keyboards and trackpads (`ioreg`)
+  and other Bluetooth audio devices (`system_profiler`).
 - Reads the built-in battery of a MacBook (shown as "This Mac"). It alerts only while the Mac is
   on battery power. A plugged-in Mac is listed but never alerts, and desktop Macs are skipped.
 - One global threshold, 5-50% in steps of 5.

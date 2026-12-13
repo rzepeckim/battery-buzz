@@ -43,7 +43,7 @@ namespace Loupedeck.BatteryBuzzPlugin
         public override void Load()
         {
             var runner = new ProcessRunner();
-            IBatteryReader fast = new CombinedReader(new IoregReader(runner), new MacBatteryReader(runner));
+            IBatteryReader fast = new CombinedReader(new IoregReader(runner), new MacBatteryReader(runner), new PmsetAccessoryReader(runner));
             IBatteryReader slow = new SystemProfilerReader(runner);
 #if DEBUG
             fast = new SimulatorSwitchReader(fast, replacesFastSource: true);
@@ -155,7 +155,7 @@ namespace Loupedeck.BatteryBuzzPlugin
         private async Task HandleScheduledCheckAsync(IReadOnlyList<BatteryDevice> devices, Settings settings)
         {
             var fresh = this._engine.Evaluate(devices, settings.Threshold, settings.AlertsEnabled);
-            PluginLog.Verbose($"Check: {devices.Count} device(s), threshold {settings.Threshold}%, alerts {(settings.AlertsEnabled ? "on" : "off")}, {fresh.Count} new alert(s)");
+            PluginLog.Verbose($"Check: {devices.Count} device(s) [{String.Join(", ", devices.Select(d => $"{d.Name} {d.Percent}%{(d.Charging ? " charging" : String.Empty)}"))}], threshold {settings.Threshold}%, alerts {(settings.AlertsEnabled ? "on" : "off")}, {fresh.Count} new alert(s)");
 
             if (fresh.Count > 0)
             {

@@ -8,6 +8,10 @@ title: FAQ
 Devices connected through a Bolt or Unifying receiver are not exposed as Bluetooth devices to macOS,
 so Battery Buzz cannot see them. Only devices connected over Bluetooth are read.
 
+## Is the MX Master 4 battery read?
+Yes. Its level is taken from `pmset -g accps`, the same source as the percentage in the macOS
+Bluetooth menu. It is shown only while the mouse is connected over Bluetooth.
+
 ## Why does a battery value look stale?
 `ioreg` reports the last value the device sent to macOS. Some devices update it rarely, so a
 reading can lag behind the real level. Battery Buzz polls every 2 minutes and needs two
