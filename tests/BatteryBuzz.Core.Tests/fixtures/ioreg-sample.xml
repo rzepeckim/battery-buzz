@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<array>
+	<dict>
+		<key>BatteryPercent</key>
+		<integer>82</integer>
+		<key>DeviceAddress</key>
+		<string>aa-bb-cc-dd-ee-01</string>
+		<key>Product</key>
+		<string>Magic Keyboard</string>
+		<key>IORegistryEntryName</key>
+		<string>AppleBluetoothHIDKeyboard</string>
+		<key>IORegistryEntryChildren</key>
+		<array>
+			<dict>
+				<key>BatteryPercent</key>
+				<integer>79</integer>
+				<key>DeviceAddress</key>
+				<string>aa-bb-cc-dd-ee-01</string>
+				<key>Product</key>
+				<string>Magic Keyboard</string>
+			</dict>
+		</array>
+	</dict>
+	<dict>
+		<key>BatteryPercent</key>
+		<integer>17</integer>
+		<key>DeviceAddress</key>
+		<string>AA:BB:CC:DD:EE:02</string>
+		<key>Product</key>
+		<string>Magic Mouse</string>
+		<key>IORegistryEntryName</key>
+		<string>BNBMouseDevice</string>
+	</dict>
+	<dict>
+		<key>BatteryPercent</key>
+		<integer>55</integer>
+		<key>Product</key>
+		<string>USB Receiver Keyboard</string>
+	</dict>
+	<dict>
+		<key>BatteryPercent</key>
+		<integer>140</integer>
+		<key>DeviceAddress</key>
+		<string>aa-bb-cc-dd-ee-03</string>
+		<key>Product</key>
+		<string>Broken Reading</string>
+	</dict>
+	<dict>
+		<key>BatteryPercent</key>
+		<integer>40</integer>
+	</dict>
+</array>
+</plist>
