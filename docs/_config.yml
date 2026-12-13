@@ -1,4 +1,6 @@
 title: Battery Buzz
+description: Haptic and banner alerts for low Bluetooth battery, a Logi Options+ plugin for macOS.
+logo: /assets/app-icon.png
 theme: jekyll-theme-minimal
 exclude:
   - logi-sdk

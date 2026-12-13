@@ -1,4 +1,9 @@
-# Battery Buzz
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo-horizontal-white.svg">
+    <img src="docs/assets/logo-horizontal-black.svg" alt="Battery Buzz" width="420">
+  </picture>
+</p>
 
 [![build](https://github.com/rzepeckim/battery-buzz/actions/workflows/build.yml/badge.svg)](https://github.com/rzepeckim/battery-buzz/actions/workflows/build.yml)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
