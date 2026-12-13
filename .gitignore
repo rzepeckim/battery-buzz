@@ -1,0 +1,10 @@
+bin/
+obj/
+.vs/
+.idea/
+*.user
+*.lplug4
+.DS_Store
+
+# Logitech SDK documentation is not ours to redistribute
+docs/logi-sdk/
