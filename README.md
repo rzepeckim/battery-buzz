@@ -34,6 +34,8 @@ your MX Master 4 buzzes and a macOS banner tells you which device needs charging
 | Battery Alerts On/Off | Mutes or unmutes alerts |
 | Check Batteries Now | Reads all batteries immediately and lists them in a banner |
 
+Step by step setup in Options+: [docs/settings.md](docs/settings.md).
+
 ## Build from source
 
 ```sh
