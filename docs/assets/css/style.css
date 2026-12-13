@@ -118,3 +118,8 @@ blockquote { margin: 1rem 0 1rem 1.5rem; padding: 0; }
   a { color: inherit; }
   .masthead nav, .titleblock .links { display: none; }
 }
+
+/* Screenshot strip: scrolls sideways, one image per snap point. */
+.gallery { display: flex; gap: 0.8rem; overflow-x: auto; scroll-snap-type: x mandatory; margin: 1.4rem 0; padding-bottom: 0.4rem; }
+.gallery figure { flex: 0 0 100%; margin: 0; scroll-snap-align: center; }
+.gallery img { display: block; width: 100%; height: auto; border: 1px solid #ddd; }

@@ -6,12 +6,19 @@ numbered: true
 <div class="titleblock">
   <h1>Battery Buzz</h1>
   <p class="subtitle">A Logi Options+ plugin for low-battery alerts on macOS</p>
-  <p class="meta"><span>Version 1.1.0</span><span>MIT License</span><span>macOS 15 or newer</span></p>
+  <p class="meta"><span>Version 1.2.0</span><span>MIT License</span><span>macOS 15 or newer</span></p>
   <p class="links">
     <a href="https://github.com/rzepeckim/battery-buzz/releases/latest">Download</a>
     <a href="settings">Setup guide</a>
     <a href="https://github.com/rzepeckim/battery-buzz">Source</a>
   </p>
+</div>
+
+<div class="gallery" role="region" aria-label="Screenshots" tabindex="0">
+  <figure><img src="assets/screenshots/01-banner.png" alt="Low battery banner" loading="lazy"></figure>
+  <figure><img src="assets/screenshots/02-actions.png" alt="The four Battery Buzz actions in Logi Options+" loading="lazy"></figure>
+  <figure><img src="assets/screenshots/04-overview.png" alt="Battery overview banner" loading="lazy"></figure>
+  <figure><img src="assets/screenshots/05-settings.png" alt="Alert settings in the Action Editor" loading="lazy"></figure>
 </div>
 
 <div class="abstract">
