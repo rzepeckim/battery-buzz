@@ -46,23 +46,23 @@ public static class NotificationText
         return clean[..cut] + "…";
     }
 
-    /// <summary>One device: "AirPods Pro: 12% (threshold 20%)". Several: "AirPods 12%, Keyboard 18% (threshold 20%)".</summary>
-    public static string LowBattery(IReadOnlyList<BatteryDevice> devices, int threshold)
+    /// <summary>One device: "AirPods Pro: 12%". Several: "AirPods 12%, Keyboard 18%".</summary>
+    public static string LowBattery(IReadOnlyList<BatteryDevice> devices)
     {
         if (devices.Count == 1)
         {
             var only = devices[0];
-            return Sanitize($"{Sanitize(only.Name)}: {only.Percent}% (threshold {threshold}%)");
+            return Sanitize($"{Sanitize(only.Name)}: {only.Percent}%");
         }
 
-        return Sanitize($"{List(devices)} (threshold {threshold}%)");
+        return Sanitize(List(devices));
     }
 
     /// <summary>Banner for "check now": every known device and its level.</summary>
-    public static string Overview(IReadOnlyList<BatteryDevice> devices, int threshold) =>
+    public static string Overview(IReadOnlyList<BatteryDevice> devices) =>
         devices.Count == 0
             ? "No Bluetooth devices with battery data found"
-            : Sanitize($"{List(devices)} (threshold {threshold}%)");
+            : Sanitize(List(devices));
 
     private static string List(IReadOnlyList<BatteryDevice> devices) =>
         string.Join(", ", devices.Select(d => $"{Sanitize(d.Name)} {d.Percent}%"));

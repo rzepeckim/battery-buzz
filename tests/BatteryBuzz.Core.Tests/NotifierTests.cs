@@ -8,23 +8,23 @@ public class NotifierTests
     public void Single_device_text()
     {
         Assert.Equal(
-            "AirPods Pro: 12% (threshold 20%)",
-            NotificationText.LowBattery([Dev("AirPods Pro", 12)], 20));
+            "AirPods Pro: 12%",
+            NotificationText.LowBattery([Dev("AirPods Pro", 12)]));
     }
 
     [Fact]
     public void Several_devices_are_listed_on_one_line()
     {
         Assert.Equal(
-            "AirPods 12%, Magic Keyboard 18% (threshold 20%)",
-            NotificationText.LowBattery([Dev("AirPods", 12), Dev("Magic Keyboard", 18)], 20));
+            "AirPods 12%, Magic Keyboard 18%",
+            NotificationText.LowBattery([Dev("AirPods", 12), Dev("Magic Keyboard", 18)]));
     }
 
     [Fact]
     public void Overview_lists_all_devices_and_handles_none()
     {
-        Assert.Equal("A 80%, B 12% (threshold 20%)", NotificationText.Overview([Dev("A", 80), Dev("B", 12)], 20));
-        Assert.Contains("No Bluetooth", NotificationText.Overview([], 20));
+        Assert.Equal("A 80%, B 12%", NotificationText.Overview([Dev("A", 80), Dev("B", 12)]));
+        Assert.Contains("No Bluetooth", NotificationText.Overview([]));
     }
 
     [Fact]
@@ -58,7 +58,7 @@ public class NotifierTests
         var hostile = "\" & (do shell script \"touch /tmp/pwned\") & \"";
 
         var shown = await new Notifier(runner)
-            .ShowAsync(NotificationText.LowBatteryTitle, NotificationText.LowBattery([Dev(hostile, 5)], 20));
+            .ShowAsync(NotificationText.LowBatteryTitle, NotificationText.LowBattery([Dev(hostile, 5)]));
 
         Assert.True(shown);
         Assert.Equal("/usr/bin/osascript", runner.LastFile);

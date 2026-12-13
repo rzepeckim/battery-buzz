@@ -41,7 +41,8 @@ namespace Loupedeck.BatteryBuzzPlugin
         public BatteryBuzzPlugin() => PluginLog.Init(this.Log);
 
         public override void Load()
-        {            var runner = new ProcessRunner();
+        {
+            var runner = new ProcessRunner();
             IBatteryReader fast = new IoregReader(runner);
             IBatteryReader slow = new SystemProfilerReader(runner);
 #if DEBUG
@@ -163,7 +164,7 @@ namespace Loupedeck.BatteryBuzzPlugin
 
                 if (settings.BannerEnabled)
                 {
-                    await this.ShowBannerAsync(NotificationText.LowBatteryTitle, NotificationText.LowBattery(fresh, settings.Threshold))
+                    await this.ShowBannerAsync(NotificationText.LowBatteryTitle, NotificationText.LowBattery(fresh))
                         .ConfigureAwait(false);
                 }
             }
@@ -174,7 +175,7 @@ namespace Loupedeck.BatteryBuzzPlugin
         // An explicit request: always list every device, and buzz only if something is below the threshold.
         private async Task HandleManualCheckAsync(IReadOnlyList<BatteryDevice> devices, Settings settings)
         {
-            await this.ShowBannerAsync(NotificationText.OverviewTitle, NotificationText.Overview(devices, settings.Threshold))
+            await this.ShowBannerAsync(NotificationText.OverviewTitle, NotificationText.Overview(devices))
                 .ConfigureAwait(false);
 
             if (settings.AlertsEnabled && devices.Any(d => d.Percent < settings.Threshold))
@@ -192,7 +193,7 @@ namespace Loupedeck.BatteryBuzzPlugin
             }
             else
             {
-                this.OnPluginStatusChanged(Loupedeck.PluginStatus.Warning, NotificationText.LowBattery(alerted, settings.Threshold));
+                this.OnPluginStatusChanged(Loupedeck.PluginStatus.Warning, NotificationText.LowBattery(alerted));
             }
         }
 
