@@ -3,6 +3,9 @@
 Sample command output used by the reader tests.
 
 - `ioreg-sample.xml`: synthetic, written to match the `ioreg -r -a -k BatteryPercent` plist format.
+- `mac-battery-*.xml`: synthetic, minimal versions of `ioreg -r -a -c AppleSmartBattery` output
+  (Apple Silicon percent values, Intel mAh values, desktop without a battery). The key names and
+  value types match output captured on an Apple Silicon MacBook.
 - `system_profiler-sample.json`: structure copied from real `system_profiler -json SPBluetoothDataType`
   output on macOS 27, with names and addresses replaced.
 

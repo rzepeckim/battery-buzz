@@ -108,6 +108,14 @@ public sealed class AlertEngine
 
                 entry.LastSeen = now;
 
+                // On external power a low level fixes itself. Do not count it, and do not change state,
+                // so unplugging while still low starts a fresh two-reading confirmation.
+                if (device.Charging)
+                {
+                    entry.LowReadings = 0;
+                    continue;
+                }
+
                 if (Advance(entry, device.Percent, threshold))
                 {
                     fresh.Add(device);

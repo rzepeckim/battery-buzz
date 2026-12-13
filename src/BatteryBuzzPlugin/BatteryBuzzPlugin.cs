@@ -43,7 +43,7 @@ namespace Loupedeck.BatteryBuzzPlugin
         public override void Load()
         {
             var runner = new ProcessRunner();
-            IBatteryReader fast = new IoregReader(runner);
+            IBatteryReader fast = new CombinedReader(new IoregReader(runner), new MacBatteryReader(runner));
             IBatteryReader slow = new SystemProfilerReader(runner);
 #if DEBUG
             fast = new SimulatorSwitchReader(fast, replacesFastSource: true);
@@ -178,7 +178,7 @@ namespace Loupedeck.BatteryBuzzPlugin
             await this.ShowBannerAsync(NotificationText.OverviewTitle, NotificationText.Overview(devices))
                 .ConfigureAwait(false);
 
-            if (settings.AlertsEnabled && devices.Any(d => d.Percent < settings.Threshold))
+            if (settings.AlertsEnabled && devices.Any(d => !d.Charging && d.Percent < settings.Threshold))
             {
                 this.Vibrate(settings.Waveform);
             }
