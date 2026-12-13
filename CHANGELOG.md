@@ -10,8 +10,13 @@ All notable changes to this project are documented here. Format follows Keep a C
 - MacBook battery as a source ("This Mac"), read from the `AppleSmartBattery` registry entry
   through `ioreg` and parsed as a property list. No alert while the Mac is on external power.
 
+- Settings instructions on the README and the home page.
+
 ### Changed
+- Action symbols redrawn to match the logo.
+- The Battery Alerts On/Off slot shows the current state ("Alerts ON" or "Alerts OFF").
 - Documentation site restyled as a plain article on a white page.
+- Dependency updates: GitHub Actions and the test SDK and runner.
 
 ## [1.0.0] - 2026-12-13
 
