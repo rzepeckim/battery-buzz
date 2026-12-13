@@ -23,6 +23,10 @@ Bluetooth devices and of your MacBook every few minutes. When one drops below yo
   <img src="docs/assets/screenshots/01-banner.png" alt="Low battery banner">
 </picture>
 <picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/screenshots/02-actions-dark.png">
+  <img src="docs/assets/screenshots/02-actions.png" alt="The four Battery Buzz actions">
+</picture>
+<picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/screenshots/04-overview-dark.png">
   <img src="docs/assets/screenshots/04-overview.png" alt="Battery overview banner">
 </picture>
