@@ -1,33 +1,49 @@
 haptics:
   alert_sharp_state_change:
     DEFAULT: sharp_state_change
+    MX Master 4: sharp_state_change
   alert_damp_state_change:
     DEFAULT: damp_state_change
+    MX Master 4: damp_state_change
   alert_sharp_collision:
     DEFAULT: sharp_collision
+    MX Master 4: sharp_collision
   alert_damp_collision:
     DEFAULT: damp_collision
+    MX Master 4: damp_collision
   alert_subtle_collision:
     DEFAULT: subtle_collision
+    MX Master 4: subtle_collision
   alert_happy_alert:
     DEFAULT: happy_alert
+    MX Master 4: happy_alert
   alert_angry_alert:
     DEFAULT: angry_alert
+    MX Master 4: angry_alert
   alert_completed:
     DEFAULT: completed
+    MX Master 4: completed
   alert_square:
     DEFAULT: square
+    MX Master 4: square
   alert_wave:
     DEFAULT: wave
+    MX Master 4: wave
   alert_firework:
     DEFAULT: firework
+    MX Master 4: firework
   alert_mad:
     DEFAULT: mad
+    MX Master 4: mad
   alert_knock:
     DEFAULT: knock
+    MX Master 4: knock
   alert_jingle:
     DEFAULT: jingle
+    MX Master 4: jingle
   alert_ringing:
     DEFAULT: ringing
+    MX Master 4: ringing
   setting_saved:
     DEFAULT: completed
+    MX Master 4: completed

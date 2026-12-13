@@ -9,7 +9,9 @@
 
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
-    <NoWarn>$(NoWarn);SA0001</NoWarn>
+    <!-- StyleCop rules shipped with the SDK (built-in type aliases, file headers, field naming) conflict with
+         the repo's code style; they are style only, so keep the build output readable. -->
+    <NoWarn>$(NoWarn);SA0001;SA1101;SA1121;SA1201;SA1204;SA1309;SA1402;SA1512;SA1633</NoWarn>
 
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>

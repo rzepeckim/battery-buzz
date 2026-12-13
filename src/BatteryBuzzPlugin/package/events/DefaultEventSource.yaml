@@ -1,0 +1,49 @@
+events:
+  - name: alert_sharp_state_change
+    displayName: Low battery alert (Sharp State Change)
+    description: Sent when a device battery drops below the threshold, using the Sharp State Change pattern
+  - name: alert_damp_state_change
+    displayName: Low battery alert (Damp State Change)
+    description: Sent when a device battery drops below the threshold, using the Damp State Change pattern
+  - name: alert_sharp_collision
+    displayName: Low battery alert (Sharp Collision)
+    description: Sent when a device battery drops below the threshold, using the Sharp Collision pattern
+  - name: alert_damp_collision
+    displayName: Low battery alert (Damp Collision)
+    description: Sent when a device battery drops below the threshold, using the Damp Collision pattern
+  - name: alert_subtle_collision
+    displayName: Low battery alert (Subtle Collision)
+    description: Sent when a device battery drops below the threshold, using the Subtle Collision pattern
+  - name: alert_happy_alert
+    displayName: Low battery alert (Happy Alert)
+    description: Sent when a device battery drops below the threshold, using the Happy Alert pattern
+  - name: alert_angry_alert
+    displayName: Low battery alert (Angry Alert)
+    description: Sent when a device battery drops below the threshold, using the Angry Alert pattern
+  - name: alert_completed
+    displayName: Low battery alert (Completed)
+    description: Sent when a device battery drops below the threshold, using the Completed pattern
+  - name: alert_square
+    displayName: Low battery alert (Square)
+    description: Sent when a device battery drops below the threshold, using the Square pattern
+  - name: alert_wave
+    displayName: Low battery alert (Wave)
+    description: Sent when a device battery drops below the threshold, using the Wave pattern
+  - name: alert_firework
+    displayName: Low battery alert (Firework)
+    description: Sent when a device battery drops below the threshold, using the Firework pattern
+  - name: alert_mad
+    displayName: Low battery alert (Mad)
+    description: Sent when a device battery drops below the threshold, using the Mad pattern
+  - name: alert_knock
+    displayName: Low battery alert (Knock)
+    description: Sent when a device battery drops below the threshold, using the Knock pattern
+  - name: alert_jingle
+    displayName: Low battery alert (Jingle)
+    description: Sent when a device battery drops below the threshold, using the Jingle pattern
+  - name: alert_ringing
+    displayName: Low battery alert (Ringing)
+    description: Sent when a device battery drops below the threshold, using the Ringing pattern
+  - name: setting_saved
+    displayName: Setting saved
+    description: Short confirmation that a setting was saved
