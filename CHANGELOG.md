@@ -4,6 +4,10 @@ All notable changes to this project are documented here. Format follows Keep a C
 
 ## [Unreleased]
 
+### Added
+- Test Alert action: plays the vibration and banner for a made-up device one point below the
+  user's threshold, even while alerts are muted.
+
 ## [1.1.1] - 2026-12-13
 
 ### Fixed

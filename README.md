@@ -53,7 +53,7 @@ place on the Actions Ring in Logi Options+:
 3. Select that slot. The editor on the right shows **Threshold** (5-50%, default 20%),
    **Vibration** (15 patterns), **Show banner** and **Test vibration**. Changes are saved at once.
 4. Optional: drag **Battery Alerts On/Off** to mute alerts (the slot shows the current state) and
-   **Check Batteries Now** for an instant overview.
+   **Check Batteries Now** for an instant overview, **Test Alert** to feel and see the alert at once.
 
 Pressing the settings slot shows the active values in a banner. If the plugin is not listed,
 choose Restart Logi Plugin Service in the Options+ settings. Full guide: [docs/settings.md](docs/settings.md).
@@ -65,6 +65,7 @@ choose Restart Logi Plugin Service in the Options+ settings. Full guide: [docs/s
 | Battery Alert Settings | Threshold, vibration pattern, banner on/off, test button |
 | Battery Alerts On/Off | Mutes or unmutes alerts |
 | Check Batteries Now | Reads all batteries immediately and lists them in a banner |
+| Test Alert | Plays the alert on demand, as if a device had dropped below your threshold |
 
 Step by step setup in Options+: [docs/settings.md](docs/settings.md).
 

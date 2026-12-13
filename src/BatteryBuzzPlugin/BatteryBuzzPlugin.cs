@@ -110,6 +110,22 @@ namespace Loupedeck.BatteryBuzzPlugin
         // Reads all batteries now. Used by the "Check Batteries Now" action.
         internal Task CheckNowAsync() => this.CheckAsync(manual: true);
 
+        // Plays the alert exactly as a real one: a fake device one point below the user's threshold,
+        // the selected vibration and, when enabled, the banner. Ignores the mute switch on purpose.
+        internal async Task TestAlertAsync()
+        {
+            var settings = this.LoadSettings();
+            var device = NotificationText.TestDevice(settings.Threshold);
+            PluginLog.Info($"Test alert at {device.Percent}%, vibration {settings.Waveform}");
+
+            this.Vibrate(settings.Waveform);
+            if (settings.BannerEnabled)
+            {
+                await this.ShowBannerAsync(NotificationText.LowBatteryTitle, NotificationText.LowBattery(new[] { device }))
+                    .ConfigureAwait(false);
+            }
+        }
+
         private async Task CheckAsync(Boolean manual)
         {
             if (!await this._checkGate.WaitAsync(0).ConfigureAwait(false))

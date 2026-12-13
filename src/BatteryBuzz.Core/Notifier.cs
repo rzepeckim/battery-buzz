@@ -9,6 +9,11 @@ public static class NotificationText
     public const int MaxLength = 200;
     public const string LowBatteryTitle = "Low battery";
     public const string OverviewTitle = "Battery levels";
+    public const string TestDeviceName = "Test device";
+
+    /// <summary>A made-up device one point under the threshold, used to preview a real alert.</summary>
+    public static BatteryDevice TestDevice(int threshold) =>
+        new("test", TestDeviceName, Math.Clamp(threshold - 1, 0, 100));
 
     /// <summary>Removes control characters and truncates to <see cref="MaxLength"/> characters.</summary>
     public static string Sanitize(string? text)

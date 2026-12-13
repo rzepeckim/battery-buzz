@@ -82,3 +82,33 @@ public class NotifierTests
         Assert.False(shown);
     }
 }
+
+public class TestAlertTextTests
+{
+    [Theory]
+    [InlineData(20, 19)]
+    [InlineData(5, 4)]
+    [InlineData(50, 49)]
+    [InlineData(0, 0)]
+    public void Test_device_is_one_point_below_the_threshold(int threshold, int expected) =>
+        Assert.Equal(expected, NotificationText.TestDevice(threshold).Percent);
+
+    [Fact]
+    public void Test_alert_text_matches_a_real_alert()
+    {
+        var text = NotificationText.LowBattery([NotificationText.TestDevice(25)]);
+
+        Assert.Equal("Test device: 24%", text);
+    }
+
+    [Fact]
+    public void Test_device_would_trigger_the_engine()
+    {
+        var engine = new AlertEngine();
+        var device = NotificationText.TestDevice(20);
+
+        engine.Evaluate([device], 20, true);
+
+        Assert.Single(engine.Evaluate([device], 20, true));
+    }
+}

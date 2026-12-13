@@ -14,13 +14,14 @@ Actions Ring (or on a button of a supported device) in Logi Options+.
 2. Go to **All Actions** and find **Battery Buzz** under **Installed Plugins**.
 3. If the plugin is not listed, open the Options+ settings and choose **Restart Logi Plugin Service**.
 
-You will see three actions:
+You will see four actions:
 
 | Action | What it does |
 | --- | --- |
 | Battery Alert Settings | Holds all settings (see below) |
 | Battery Alerts On/Off | Turns alerts on or off |
 | Check Batteries Now | Shows a banner with every device level |
+| Test Alert | Plays a low battery alert on demand (see section 5) |
 
 ## 2. Add the settings action
 
@@ -43,6 +44,13 @@ Changing the threshold re-arms every device, so a device that is already low can
 
 Drag **Check Batteries Now** to the ring. A press shows a banner with the level of each device
 and vibrates if one is below the threshold.
+
+## 5. Test the alert
+
+Drag **Test Alert** to the ring. A press plays the alert as if a device had just dropped below
+your threshold: the selected vibration and, if enabled, a banner for a made-up "Test device" one
+point under the threshold (for example 19% at a 20% threshold). It works even when alerts are
+muted, so you can check your settings at any time.
 
 ## Notes
 

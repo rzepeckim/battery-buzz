@@ -73,7 +73,7 @@ persisted, so a restart of Logi Options+ does not repeat an alert.
 
 ## Actions
 
-Battery Buzz adds three actions to the Actions Ring in Logi Options+. Step by step setup is in the
+Battery Buzz adds four actions to the Actions Ring in Logi Options+. Step by step setup is in the
 [setup guide](settings).
 
 <div class="table-wrap">
@@ -83,6 +83,7 @@ Battery Buzz adds three actions to the Actions Ring in Logi Options+. Step by st
 <tr><td>Battery Alert Settings</td><td>Threshold, vibration pattern, banner on or off, test button</td></tr>
 <tr><td>Battery Alerts On/Off</td><td>Mutes or unmutes alerts</td></tr>
 <tr><td>Check Batteries Now</td><td>Reads all batteries immediately and lists them in a banner</td></tr>
+<tr><td>Test Alert</td><td>Plays the alert on demand, as if a device had dropped below the threshold</td></tr>
 </tbody>
 </table>
 </div>
